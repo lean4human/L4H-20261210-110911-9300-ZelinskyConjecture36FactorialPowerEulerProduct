@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110911-9300-ZelinskyConjecture36FactorialPowerEulerProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $m$, define\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\ \\mathrm{prime}}}\\frac{p}{p-1},\n$$\nwhere each distinct prime divisor contributes one factor. Prove that\n$$\n\\lim_{n\\to\\infty} H\\bigl((n!)^n+1\\bigr)=1.\n$$",
+          "title": "Zelinsky’s Conjecture 36 on the Euler product of a factorial power plus one",
+          "value": "The conjecture asks whether the limit for factorials plus one persists after raising $n!$ to the growing power $n$. Since $1\\le \\sigma(m)/m\\le H(m)$, the limit would also imply that the abundancy of $(n!)^n+1$ tends to $1$."
+        },
+        "zh": {
+          "statement": "对正整数 $m$，定义\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\ \\mathrm{prime}}}\\frac{p}{p-1},\n$$\n其中每个不同的素因子恰好计入一次。证明\n$$\n\\lim_{n\\to\\infty} H\\bigl((n!)^n+1\\bigr)=1.\n$$",
+          "title": "Zelinsky 猜想 36（阶乘幂加一的欧拉乘积）",
+          "value": "论文证明了阶乘加一对应的极限。这个猜想考察当阶乘 $n!$ 先取随 $n$ 增大的 $n$ 次幂时，该极限是否仍成立。由 $1\\le \\sigma(m)/m\\le H(m)$，这一极限也蕴含 $(n!)^n+1$ 的丰度指数趋于 $1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "§3, Conjecture 36, p. 17 (PDF p. 17). The product H is defined in §1, p. 3 (PDF p. 3).",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky posed the conjecture in the 2023 journal article. TrureTuring’s Lean theorem D5.S3.Arith.Abundancy.ZelinskyFactorialPower.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the full limit.",
+        "revision": "20cd274bf6bfe7f8f5c1ddde15c1fbe7aa05d065",
+        "sha256": "03056f38af8e19b329aa997da120c9745535ca0f4f0feff9cc12b0164c84ac91"
+      },
+      "state": "preparing",
+      "target_digest": "3e708dc5b7b8e9948e6b47b2281161972f4c54b68a2b2e23865475bf926f9ade"
+    }
+  }
 }
