@@ -24,6 +24,30 @@
           "value": "论文证明了阶乘加一对应的极限。这个猜想考察当阶乘 $n!$ 先取随 $n$ 增大的 $n$ 次幂时，该极限是否仍成立。由 $1\\le \\sigma(m)/m\\le H(m)$，这一极限也蕴含 $(n!)^n+1$ 的丰度指数趋于 $1$。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive integers form a cofinal tail of ℕ. The additional index n=0 in Lean has argument 2 and has no effect on the limit. For any positive input every prime factor is at least 2.",
+        "correspondence": {
+          "conclusion": "The real limit of H((n!)^n+1) along the full sequence is 1. The exponent applies to n! and the addition of one is outside the power.",
+          "correspondence": "The target inlines H at the argument (n.factorial ^ n + 1). Filter.Tendsto from Filter.atTop to 𝓝 (1 : ℝ) encodes exactly the stated limit.",
+          "definitions": "H(m) is the finite product of p/(p−1) over the distinct primes p dividing a positive integer m. Nat.primeFactors supplies exactly this index set and the factors are real.",
+          "hypotheses": "The index n tends to infinity through positive integers. Positivity of the argument of H follows from adding one to the natural factorial power.",
+          "reviewer": "site-review-yMxJ4iq3moJZMLTJjmoeywHnm9VdZahYDBDdNGFpobk",
+          "scope": "This reading covers Conjecture 36 in full. The preceding factorial-ascent and density questions and the subsequent record-index questions have separate statements.",
+          "source_statement": "The published version of Joshua Zelinsky’s 2023 article states Conjecture 36 in Section 3 on page 17 and defines H in Section 1 on page 3."
+        },
+        "dependencies": "The target uses Mathlib factorial, Nat.primeFactors, the finite real product, and the atTop and neighborhood filters. The pinned TrureTuring module supplies the separate proof.",
+        "domains": "The index, the factorial-power argument, and the prime divisors are natural numbers. Each factor, the product, and its limit are real numbers.",
+        "evidence": {
+          "audit_sha256": "3becf275b1f35835e29a83f1d78f3cb263b505cf39793dc81ea4d89b4079d29d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "670974595859aaf65960287570ac8d803f474f9d3720f93a1bf8844b611e50ba"
+        },
+        "nonvacuity": "For every natural n the factorial-power argument is at least 2 and its prime-factor product is defined. The atTop filter has a nonempty tail above every natural bound.",
+        "preparer": "site-publication-20cd274bf6bfe7f8f5c1ddde15c1fbe7aa05d065",
+        "reviewer": "site-review-yMxJ4iq3moJZMLTJjmoeywHnm9VdZahYDBDdNGFpobk",
+        "source_sha256": "03056f38af8e19b329aa997da120c9745535ca0f4f0feff9cc12b0164c84ac91",
+        "target_digest": "3e708dc5b7b8e9948e6b47b2281161972f4c54b68a2b2e23865475bf926f9ade"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "20cd274bf6bfe7f8f5c1ddde15c1fbe7aa05d065",
         "sha256": "03056f38af8e19b329aa997da120c9745535ca0f4f0feff9cc12b0164c84ac91"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3e708dc5b7b8e9948e6b47b2281161972f4c54b68a2b2e23865475bf926f9ade"
     }
   }
