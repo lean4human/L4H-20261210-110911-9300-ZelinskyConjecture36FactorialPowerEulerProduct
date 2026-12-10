@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, define\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\ \\mathrm{prime}}}\\frac{p}{p-1},\n$$\nwhere each distinct prime divisor contributes one factor.",
+      "id": "euler-product-definition",
+      "lean_fragment": "∏ p ∈ (n.factorial ^ n + 1).primeFactors, (p : ℝ) / ((p : ℝ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ tends to infinity through the positive integers.",
+      "id": "positive-index-at-infinity",
+      "lean_fragment": "(fun n : ℕ =>\n      ∏ p ∈ (n.factorial ^ n + 1).primeFactors, (p : ℝ) / ((p : ℝ) - 1))\n    Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that\n$$\n\\lim_{n\\to\\infty} H\\bigl((n!)^n+1\\bigr)=1.\n$$",
+      "id": "factorial-power-limit",
+      "lean_fragment": "Filter.Tendsto\n    (fun n : ℕ =>\n      ∏ p ∈ (n.factorial ^ n + 1).primeFactors, (p : ℝ) / ((p : ℝ) - 1))\n    Filter.atTop (𝓝 (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20cd274bf6bfe7f8f5c1ddde15c1fbe7aa05d065",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full real limit of the finite Euler product over distinct prime divisors of (n!)^n+1 along the natural numbers.",
+      "credit": "Joshua Zelinsky proposed Conjecture 36 in the 2023 journal article. The complete later Lean proof is credited to the fixed TrureTuring declaration cited in the publication.",
+      "motivation": "Theorem 30 treats a fixed rational multiple of n! shifted by one. Conjecture 36 asks whether the Euler-product limit persists for the faster-growing factorial power plus one.",
+      "statement": "For a positive integer $m$, define\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\ \\mathrm{prime}}}\\frac{p}{p-1},\n$$\nwhere each distinct prime divisor contributes one factor. Prove that\n$$\n\\lim_{n\\to\\infty} H\\bigl((n!)^n+1\\bigr)=1.\n$$",
+      "title": "Zelinsky’s Conjecture 36 on the Euler product of a factorial power plus one"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画阶乘幂加一的完整极限，乘积遍历所有互异素因子，指标沿自然数趋于无穷，极限是实数一。",
+      "credit": "Joshua Zelinsky 在 2023 年期刊论文中提出猜想 36。此后给出的完整 Lean 证明归于引文所列固定版本的 TrureTuring 声明。",
+      "motivation": "论文定理 30 处理固定有理倍数的阶乘加减一。猜想 36 询问增长更快的阶乘幂加一是否仍有同样的欧拉乘积极限。",
+      "statement": "对正整数 $m$，定义\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\ \\mathrm{prime}}}\\frac{p}{p-1},\n$$\n其中每个不同的素因子恰好计入一次。证明\n$$\n\\lim_{n\\to\\infty} H\\bigl((n!)^n+1\\bigr)=1.\n$$",
+      "title": "Zelinsky 猜想 36（阶乘幂加一的欧拉乘积）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110911-9300-ZelinskyConjecture36FactorialPowerEulerProduct",
+  "review_scope": {
+    "boundary_cases": "The positive integers form a cofinal tail of ℕ. The additional index n=0 in Lean has argument 2 and has no effect on the limit. For any positive input every prime factor is at least 2.",
+    "correspondence": {
+      "conclusion": "The real limit of H((n!)^n+1) along the full sequence is 1. The exponent applies to n! and the addition of one is outside the power.",
+      "correspondence": "The target inlines H at the argument (n.factorial ^ n + 1). Filter.Tendsto from Filter.atTop to 𝓝 (1 : ℝ) encodes exactly the stated limit.",
+      "definitions": "H(m) is the finite product of p/(p−1) over the distinct primes p dividing a positive integer m. Nat.primeFactors supplies exactly this index set and the factors are real.",
+      "hypotheses": "The index n tends to infinity through positive integers. Positivity of the argument of H follows from adding one to the natural factorial power.",
+      "reviewer": "site-review-yMxJ4iq3moJZMLTJjmoeywHnm9VdZahYDBDdNGFpobk",
+      "scope": "This reading covers Conjecture 36 in full. The preceding factorial-ascent and density questions and the subsequent record-index questions have separate statements.",
+      "source_statement": "The published version of Joshua Zelinsky’s 2023 article states Conjecture 36 in Section 3 on page 17 and defines H in Section 1 on page 3."
+    },
+    "dependencies": "The target uses Mathlib factorial, Nat.primeFactors, the finite real product, and the atTop and neighborhood filters. The pinned TrureTuring module supplies the separate proof.",
+    "domains": "The index, the factorial-power argument, and the prime divisors are natural numbers. Each factor, the product, and its limit are real numbers.",
+    "nonvacuity": "For every natural n the factorial-power argument is at least 2 and its prime-factor product is defined. The atTop filter has a nonempty tail above every natural bound.",
+    "preparer": "site-publication-20cd274bf6bfe7f8f5c1ddde15c1fbe7aa05d065",
+    "reviewer": "site-review-yMxJ4iq3moJZMLTJjmoeywHnm9VdZahYDBDdNGFpobk",
+    "source_sha256": "03056f38af8e19b329aa997da120c9745535ca0f4f0feff9cc12b0164c84ac91",
+    "target_digest": "3e708dc5b7b8e9948e6b47b2281161972f4c54b68a2b2e23865475bf926f9ade"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "§3, Conjecture 36, p. 17 (PDF p. 17). The product H is defined in §1, p. 3 (PDF p. 3).",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed the conjecture in the 2023 journal article. TrureTuring’s Lean theorem D5.S3.Arith.Abundancy.ZelinskyFactorialPower.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the full limit.",
+    "revision": "20cd274bf6bfe7f8f5c1ddde15c1fbe7aa05d065",
+    "sha256": "03056f38af8e19b329aa997da120c9745535ca0f4f0feff9cc12b0164c84ac91"
+  },
+  "source_digest": "03056f38af8e19b329aa997da120c9745535ca0f4f0feff9cc12b0164c84ac91",
+  "sources": {
+    "README.md": {
+      "sha256": "03056f38af8e19b329aa997da120c9745535ca0f4f0feff9cc12b0164c84ac91"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun n : ℕ =>\n      ∏ p ∈ (n.factorial ^ n + 1).primeFactors, (p : ℝ) / ((p : ℝ) - 1))\n    Filter.atTop (𝓝 (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "3e708dc5b7b8e9948e6b47b2281161972f4c54b68a2b2e23865475bf926f9ade"
+  },
+  "target_id": "proposition"
+}

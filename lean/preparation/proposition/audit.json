@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For m=1 both conventions give the empty product 1. Every included p is at least 2, so each denominator is positive.",
+      "clause": "euler-product-definition",
+      "conclusion": "The displayed Lean product is the real number H(m) at that input. The product expression uses all of the distinct prime divisors.",
+      "definitions": "Nat.primeFactors is a finite set of primes dividing its positive argument. The real fraction has numerator p and denominator p minus one.",
+      "dependencies": "The correspondence uses Mathlib’s Nat.primeFactors, finite products and the natural-to-real coercion before subtracting one.",
+      "hypotheses": "The only input condition for the product definition is m positive. In the target m is instantiated by the natural number n.factorial ^ n + 1.",
+      "nonvacuity": "All arguments n.factorial ^ n + 1 are at least 2. Each therefore has a nonempty finite prime-factor set and all the factors are defined.",
+      "quantifiers": "For each positive input m, the finite product ranges over every prime divisor p exactly once, irrespective of the exponent of p in m.",
+      "scope_and_credit": "This clause follows Zelinsky’s definition of H on page 3. The normalized divisor sum h is a separately defined function in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean additionally defines the term at n=0, where 0!=1 and (0!)^0+1=2. This single index precedes the positive tail.",
+      "clause": "positive-index-at-infinity",
+      "conclusion": "The limit in the target is taken as n tends to infinity, exactly as in the paper. Restriction to the cofinal positive tail gives the same limit.",
+      "definitions": "Filter.atTop on ℕ describes eventual behavior on natural tails. The positive indices are the tail given by one as a lower bound.",
+      "dependencies": "This clause uses the natural order, its atTop filter, and neighborhoods in the ordinary real topology.",
+      "hypotheses": "The paper’s factorial sequence is indexed by positive integers tending to infinity. The statement adds no primality, parity or subsequence condition on n.",
+      "nonvacuity": "Every natural lower bound admits arbitrarily large positive indices. An eventual statement on this filter therefore constrains actual terms.",
+      "quantifiers": "For every positive error tolerance there is a natural threshold above which every index is covered, as expressed by atTop and real neighborhoods.",
+      "scope_and_credit": "The full sequence and its direction come from Zelinsky’s Conjecture 36 on page 17. The natural-domain convention in Lean preserves that direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the argument is 2 and the product is 2. The statement constrains the limit and allows these finite values.",
+      "clause": "factorial-power-limit",
+      "conclusion": "Tendsto to the neighborhood filter of the real number one states the affirmative limit in Conjecture 36.",
+      "definitions": "The sequence argument is the factorial of n raised to the natural exponent n, then increased by one before applying the distinct-prime product.",
+      "dependencies": "The target uses Mathlib factorial, natural powers and the real topology. At the fixed revision, TrureTuring’s result yields this target by unfolding H and wishpool_target_prop.",
+      "hypotheses": "The argument is positive for every n. The target imposes no additional assumptions and covers all indices in the atTop limit.",
+      "nonvacuity": "The sequence is defined on every natural index and atTop has nonempty tails, so convergence to one is a substantive claim about those products.",
+      "quantifiers": "The equality of the limit to one is an eventual approximation condition over every sufficiently large n for each positive error tolerance.",
+      "scope_and_credit": "Zelinsky proposed Conjecture 36 and left it open in the journal article. The fixed TrureTuring theorem supplies the affirmative proof of its full scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "670974595859aaf65960287570ac8d803f474f9d3720f93a1bf8844b611e50ba",
+  "repository": "lean4human/L4H-20261210-110911-9300-ZelinskyConjecture36FactorialPowerEulerProduct",
+  "reviewer_operation": "site-review-yMxJ4iq3moJZMLTJjmoeywHnm9VdZahYDBDdNGFpobk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 3 supplies the product over distinct prime divisors and page 17 states one limit of this product at the full factorial-power-plus-one sequence. The three anchored clauses account for the product definition, the cofinal positive-integer domain, and the real limit with value one. The paragraph after the conjecture describes a prospective proof estimate. Adjacent questions concern distinct sequences or properties and have separate paper coordinates.",
+  "source_digest": "03056f38af8e19b329aa997da120c9745535ca0f4f0feff9cc12b0164c84ac91",
+  "target_id": "proposition"
+}
